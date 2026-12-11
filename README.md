@@ -37,3 +37,7 @@ Edit the relevant files, preview locally, and commit to the publishing branch. V
 - Check desktop, 320-pixel mobile, keyboard navigation, visible focus and reduced motion. Keep external destinations explicit. The site itself runs no scripts and sets no cookies. The hosting provider and linked sites operate under their own policies.
 - If the host or repository name changes, update the canonical and Open Graph URLs in the homepage and the project-absolute paths in the 404 page. Refresh the share card when the tagline, palette or mark changes.
 - Keep the published directory limited to public site assets. GitHub Pages serves an informational showcase. Review [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) before changing its purpose.
+
+## Multi-page FOUNDATION showcase
+
+The business showcase branch includes six standalone pages in docs/: index.html, solutions.html, amazon.html, demos.html, projects.html, and about.html. Internal links are relative for GitHub project Pages and local previews. JavaScript assets foundation.js and amazon.js provide local-only demonstrations and calculators. These do not connect to real accounts, collect leads, transmit information, send messages, or persist inputs. Use fictional data only. The marketplace page is an independent engineering showcase, not a storefront or an Amazon integration. Review hosting terms before adding commercial intake.
