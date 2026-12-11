@@ -1,0 +1,23 @@
+/* Original founder photos, locally hosted and sized for their actual resolution. */
+.founder-identity { align-items:center; gap:clamp(.9rem,2.2vw,1.5rem); }
+.founder-portrait {
+  display:block;
+  width:clamp(104px,13vw,176px);
+  max-width:100%;
+  height:auto;
+  aspect-ratio:2 / 3;
+  object-fit:cover;
+  flex-shrink:0;
+  border:1px solid rgba(214,194,255,.38);
+  border-radius:.75rem;
+  background:var(--glass-solid);
+  box-shadow:0 8px 24px #08050f55,inset 0 1px 0 #ffffff20;
+}
+@media(max-width:38rem){
+  .founder-identity { align-items:center; }
+  .founder-portrait { width:clamp(94px,29vw,148px); }
+}
+@media(max-width:22rem){
+  .founder-identity { flex-direction:column; align-items:flex-start; }
+  .founder-portrait { width:148px; }
+}
