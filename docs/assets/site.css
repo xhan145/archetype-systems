@@ -238,3 +238,22 @@ body:has(#motion-mode option[value="off"]:checked) { --loop-count: 0; --motion-d
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 @media(max-width:48rem){.motion-illustration{max-width:30rem;align-self:center}.motion-control{margin-left:auto}}
+
+/* Founder profiles: shared studio palette and restrained geometric identity. */
+.founders-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.founder-card { padding:clamp(1.3rem,3vw,2.5rem); gap:1.2rem; }
+.founder-identity { display:flex; align-items:center; gap:1.1rem; width:100%; }
+.founder-identity > div:last-child { min-width:0; }
+.founder-card .founder-identity h3 { font-size:clamp(1.6rem,2.5vw,2.35rem); margin:.35rem 0; }
+.founder-role { font-size:.87rem; color:var(--violet); }
+.founder-monogram { width:clamp(64px,8vw,104px); aspect-ratio:1; display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden; border:1px solid #827093; border-radius:.6rem; flex-shrink:0; background:linear-gradient(140deg,#322a3f,#15131a); }
+.founder-monogram span { color:#e5d6fa; font:500 clamp(1.5rem,3vw,2.2rem)/1 var(--mono); letter-spacing:-.08em; z-index:1; }
+.founder-monogram::before { content:""; position:absolute; inset:16%; border:1px solid #79648f; transform:rotate(45deg); opacity:.5; animation:founder-orbit 16s linear var(--loop-count,0); }
+.founder-monogram-alt::before { border-radius:50%; border-style:dashed; animation-direction:reverse; }
+@keyframes founder-orbit { from {transform:rotate(45deg)} to {transform:rotate(405deg)} }
+.founder-tags { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:auto; }
+.founder-tags .tag { margin-top:0; }
+.founder-links { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1rem; border-top:1px solid var(--line); width:100%; padding-top:.65rem; }
+.founder-links a { font-size:.82rem; }
+@media(max-width:56rem){.founders-grid{grid-template-columns:1fr}}
+@media(max-width:22rem){.founder-identity{align-items:flex-start;flex-direction:column}}
