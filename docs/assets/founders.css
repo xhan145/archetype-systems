@@ -1,0 +1,12 @@
+/* Founder portraits: intentionally preserve the supplied photographs. */
+.founder-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,2vw,1.6rem); }
+.founder-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr); overflow: hidden; border: 1px solid var(--glass-edge); border-radius: .85rem; background: linear-gradient(130deg,#2b2634,#1a181f); min-width: 0; }
+.founder-photo { min-width: 0; margin: 0; background: #211e28; align-self: stretch; }
+.founder-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: 50% 28%; }
+.founder-details { padding: clamp(1.2rem,2.4vw,2.4rem); display: flex; flex-direction: column; justify-content: center; gap: .85rem; }
+.founder-details h3 { font-size: clamp(1.45rem,2.3vw,2.25rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 560; }
+.founder-role { color: var(--violet); font-size: .88rem; font-weight: 600; }
+.founder-bio { color: var(--muted); font-size: .95rem; }
+@media (max-width: 64rem) { .founder-card { grid-template-columns: minmax(0,1fr); } .founder-photo img { aspect-ratio: 4/5; height: auto; object-position: 50% 25%; } }
+@media (max-width: 38rem) { .founder-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .founder-card { background: var(--glass-solid); } }
