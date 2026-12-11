@@ -198,49 +198,43 @@ nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--v
 @media(max-width:22rem){.market-metrics>div{padding:.6rem}.market-table th,.market-table td{padding:.55rem .4rem}}
 
 
-/* Archetype motion system: short, purposeful sequences; no permanent animation loop. */
+/* Continuous, synchronized decorative motion. */
 :root { --motion-ease: cubic-bezier(.2,.7,.2,1); }
-.motion-illustration { display:block; width:100%; height:auto; max-height:320px; overflow:hidden; }
-.motion-replay { display:inline-flex; align-items:center; gap:.45rem; color:var(--violet); background:#18151f; border:1px solid #655773; border-radius:.35rem; min-height:44px; padding:.4rem .75rem; font:.75rem/1.3 var(--mono); text-transform:none; letter-spacing:0; }
-.motion-replay[hidden] { display:none; }
-.motion-replay:hover { background:#30283d; }
-.architecture-signal { opacity:0; }
-@keyframes arch-entry { from { opacity:.42; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
-@keyframes arch-figure-in { from { opacity:.65; transform:translateY(14px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
-@keyframes arch-plane-assemble { 0% { transform:translateY(-20px); opacity:.55; } 42% { transform:translateY(4px); opacity:1; } 72%,100% { transform:translateY(0); opacity:1; } }
-@keyframes arch-wire-assemble { 0% { transform:translateY(23px); opacity:.28; } 60%,100% { transform:translateY(0); opacity:1; } }
-@keyframes arch-core-in { 0% { opacity:.25; transform:scale(.8); } 55% { opacity:1; transform:scale(1.12); } 100% { opacity:1; transform:scale(1); } }
-@keyframes arch-orbit { from { stroke-dashoffset:42; opacity:.4; } to { stroke-dashoffset:0; opacity:1; } }
-@keyframes arch-signal { 0% { stroke-dashoffset:100; opacity:0; } 12% { opacity:.95; } 85% { opacity:.95; } 100% { stroke-dashoffset:0; opacity:0; } }
-@keyframes arch-node { 0%,100% { opacity:1; } 30% { opacity:.5; } 65% { opacity:.85; } }
-@keyframes arch-aura { from { background-position:0% 50%; } to { background-position:100% 50%; } }
+body { --loop-count: 0; --motion-duration: 0s; --signal-opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > .label,.page-intro > .label { animation:arch-entry .55s var(--motion-ease) both; }
-  .hero-copy > h1,.page-intro > h1 { animation:arch-entry .75s .07s var(--motion-ease) both; }
-  .hero-copy > .intro,.page-intro > .intro { animation:arch-entry .75s .15s var(--motion-ease) both; }
-  .hero-copy > .actions,.hero-copy > .hero-note { animation:arch-entry .7s .24s var(--motion-ease) both; }
-  .system-figure { animation:arch-figure-in .9s .1s var(--motion-ease) both; }
-  .hero,.page-intro { background-image:radial-gradient(ellipse at 72% 45%,#3b304a 0%,#211c28 28%,transparent 64%); background-size:130% 100%; animation:arch-aura 3.8s ease-out both; }
-  [data-art-playing="true"] .architecture-planes { animation:arch-plane-assemble 2.1s var(--motion-ease) both; }
-  [data-art-playing="true"] .architecture-wire { animation:arch-wire-assemble 2.3s .1s var(--motion-ease) both; }
-  [data-art-playing="true"] .architecture-core { transform-box:fill-box; transform-origin:center; animation:arch-core-in 1.65s .55s var(--motion-ease) both; }
-  [data-art-playing="true"] .architecture-orbits { animation:arch-orbit 3.2s ease-out both; }
-  [data-art-playing="true"] .architecture-signal path { animation:arch-signal 2.5s 1.7s linear both; }
-  [data-art-playing="true"] .architecture-signal { opacity:1; }
-  [data-art-playing="true"] .architecture-nodes { animation:arch-node 1.8s 1.5s ease-in-out both; }
-  .solution,.project,.glass-panel,.button,.outline,.nav-contact,.motion-replay,.source { transition:transform .26s var(--motion-ease),border-color .26s,background-color .26s,box-shadow .26s,color .2s; }
-  .button:active:not(:disabled),.outline:active:not(:disabled),.motion-replay:active { transform:translateY(1px) scale(.985); }
-  .site-header nav a { transition:color .2s,border-color .2s; }
-  .faq details[open] > p { animation:arch-entry .28s var(--motion-ease) both; }
-  @media (hover:hover) and (pointer:fine) {
-    .solution:hover,.project:hover { transform:translateY(-4px); border-color:#907ba8; box-shadow:0 12px 30px #0003,inset 0 1px #ffffff13; }
-    .button:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 20px #0004; }
-    .route-card .source:hover { transform:translateX(3px); }
-  }
-  .solution:focus-within,.project:focus-within { border-color:#907ba8; }
+  body[data-motion="auto"] { --loop-count: infinite; --motion-duration: .55s; --signal-opacity: .85; }
+  body:has(#motion-mode option[value="auto"]:checked) { --loop-count: infinite; --motion-duration: .55s; --signal-opacity: .85; }
 }
-@media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-  .motion-replay { display:none; }
+body[data-motion="on"] { --loop-count: infinite; --motion-duration: .55s; --signal-opacity: .85; }
+body[data-motion="off"] { --loop-count: 0; --motion-duration: 0s; --signal-opacity: 0; }
+/* The native control works without JavaScript in browsers supporting :has(). */
+body:has(#motion-mode option[value="on"]:checked) { --loop-count: infinite; --motion-duration: .55s; --signal-opacity: .85; }
+body:has(#motion-mode option[value="off"]:checked) { --loop-count: 0; --motion-duration: 0s; --signal-opacity: 0; }
+.motion-control { display:flex; align-items:center; gap:.5rem; font-size:.76rem; flex:0 0 auto; }
+.motion-control select { width:auto; min-width:5.4rem; min-height:44px; padding:.4rem .5rem; font-size:.8rem; }
+.motion-control label { font-size:.75rem; color:var(--muted); }
+.bar { flex-wrap:wrap; gap:.5rem 1rem; padding-block:.65rem; }
+.site-header nav { gap:.35rem 1rem; }
+.motion-illustration { display:block; width:100%; height:auto; max-height:360px; overflow:hidden; }
+.architecture-assembly { transform-box:fill-box; transform-origin:center; animation:arch-float 5.8s ease-in-out var(--loop-count); }
+.architecture-orbits { animation:arch-orbit 8s linear var(--loop-count); }
+.architecture-signal path { animation:arch-trace 3.1s linear var(--loop-count); }
+.architecture-signal path:nth-child(2) { animation-delay:-1.55s; }
+.architecture-signal { opacity:var(--signal-opacity); }
+.architecture-nodes { animation:arch-node 3.8s ease-in-out var(--loop-count); }
+.hero,.page-intro { background-image:radial-gradient(ellipse at 72% 45%,#3b304a 0%,#211c28 28%,transparent 64%); background-size:150% 100%; animation:arch-aura 12s ease-in-out var(--loop-count); }
+@keyframes arch-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+@keyframes arch-orbit { from { stroke-dashoffset:0; } to { stroke-dashoffset:-44; } }
+@keyframes arch-trace { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes arch-node { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+@keyframes arch-aura { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes arch-entry { from { opacity:.72; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.hero-copy > .label,.page-intro > .label,.hero-copy > h1,.page-intro > h1,.hero-copy > .intro,.page-intro > .intro { animation:arch-entry var(--motion-duration) var(--motion-ease); }
+.solution,.project,.button,.outline,.source { transition:transform var(--motion-duration) var(--motion-ease),border-color var(--motion-duration),box-shadow var(--motion-duration),color var(--motion-duration); }
+.solution:focus-within,.project:focus-within { border-color:#907ba8; }
+@media (hover:hover) and (pointer:fine) {
+  .solution:hover,.project:hover { border-color:#907ba8; box-shadow:0 12px 30px #0003; }
+  .button:hover:not(:disabled) { box-shadow:0 6px 20px #0004; }
 }
-@media(max-width:48rem){.motion-illustration{max-width:30rem;align-self:center}}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media(max-width:48rem){.motion-illustration{max-width:30rem;align-self:center}.motion-control{margin-left:auto}}
