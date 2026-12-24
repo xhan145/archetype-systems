@@ -28,6 +28,8 @@ Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C. Python's simple serv
 
 Use the public repository `xhan145/archetype-systems`. Commit this README and the entire `docs` directory, including its dotfile. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, **main**, **/docs** and save. The intended URL is <https://xhan145.github.io/archetype-systems/>. Use the URL shown by Pages to verify deployment. No custom workflow, domain or paid service is needed.
 
+Cloudflare Pages is an additional free host for the same `docs/` site. GitHub remains the source repository, and GitHub Pages remains the fallback. Cloudflare publishes only the approved files copied into `dist/` by `node scripts/publish-cloudflare.js`. See [CLOUDFLARE-DEPLOYMENT.md](CLOUDFLARE-DEPLOYMENT.md).
+
 Edit the relevant files, preview locally, and commit to the publishing branch. Verify the Pages deployment for that commit. Open the published page in a fresh browser session, inspect the navigation and project links, and check a nested missing URL returns HTTP 404 with the studio homepage link. To roll back, revert the content commit and check the resulting deployment.
 
 ## Editorial and release checks
