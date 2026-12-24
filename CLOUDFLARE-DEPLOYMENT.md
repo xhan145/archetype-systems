@@ -6,20 +6,22 @@ This document describes the free Cloudflare Pages host for the Archetype Systems
 
 | Host | Role | URL |
 | --- | --- | --- |
-| Cloudflare Pages | Additional production host | Pending first verified deployment |
+| Cloudflare Pages | Additional production host | https://archetype-systems.pages.dev/ |
 | GitHub Pages | Existing fallback | https://xhan145.github.io/archetype-systems/ |
 
 ## Architecture
 
 Cloudflare Pages remains available and is the selected free architecture because it provides Git-connected builds, preview deployments, rollbacks, and a `pages.dev` hostname without a custom domain.
 
-Workers Static Assets is the current recommendation for new Cloudflare sites, but this migration prefers Pages while Pages remains supported and can serve `https://archetype-systems.pages.dev`.
+Workers Static Assets is the current recommendation for new Cloudflare sites. This migration uses Pages because Pages is still supported and can serve the preferred `pages.dev` hostname.
 
 The configuration uses static files only:
 
 - No Pages Functions
 - No Worker script
 - No environment variables
+- No web analytics tag
+- No custom domain
 - No paid image, analytics, storage, or compute products
 - Static asset requests on the Pages Free plan are free and unlimited
 
@@ -28,10 +30,11 @@ The configuration uses static files only:
 - Repository: https://github.com/xhan145/archetype-systems
 - Default and production branch: `main`
 - Baseline commit: `066de46867aa3348b7ade600343e1f236c102f2c`
+- First Cloudflare publish commit: `1d9169d06b44ece4800e050460f63bec2e2539b1`
 - GitHub Pages source: `main` / `docs`
-- Build step: none for the website itself
+- Build step for the website itself: none
 - Jekyll: disabled with `docs/.nojekyll`
-- GitHub Actions: none
+- GitHub Actions workflows in the repository: none
 - Public website directory: `docs/`
 - Repository root is not a public deployment directory
 
@@ -58,11 +61,16 @@ The script fails if `docs/` contains unexpected files, if an approved file is mi
 | Build output directory | `dist` |
 | Root directory | repository root |
 | Environment variables | none |
+| GitHub repository | `xhan145/archetype-systems` only |
 | Preview deployments | enabled for non-production branches |
+
+Cloudflare Pages redirects `/page.html` to `/page`. Existing `.html` links continue to work through that redirect.
+
+Canonical and Open Graph URLs remain the GitHub Pages addresses so both hosts share the same HTML.
 
 ## Automatic deployment
 
-A push to `main` builds and deploys production. Other branches receive preview deployments when Git integration is connected. A failed build does not replace the last successful production deployment.
+A push to `main` builds and deploys production. Other branches receive preview deployments. A failed build does not replace the last successful production deployment.
 
 ## Rollback
 
@@ -77,8 +85,10 @@ To stop Cloudflare builds without deleting the last successful deployment, disab
 
 ## Free-tier cost
 
-Pages Free plan: $0 recurring hosting. Static asset requests are free and unlimited. This project does not enable Functions, Workers Paid, custom domains, or other billable products.
+Pages Free plan: $0 recurring hosting. Static asset requests are free and unlimited. This project does not enable Functions, Workers Paid, custom domains, analytics, or other billable products.
 
 ## Security headers
 
-Cloudflare responses use `dist/_headers` for frame protection, content-type protection, referrer policy, permissions policy, CSP, and HSTS. The existing page-level CSP and visual design are preserved.
+Cloudflare responses use the published `_headers` file for frame protection, content-type protection, referrer policy, permissions policy, CSP, and HSTS. The existing page-level CSP and visual design are preserved.
+
+`_headers` is parsed by Pages and is not served as a public file.
